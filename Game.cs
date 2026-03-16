@@ -1,5 +1,4 @@
-﻿using WLO;
-using WoowzEngine;
+﻿using WoowzEngine;
 
 namespace WoowzCore;
 
@@ -7,10 +6,10 @@ public static class Game{
     public static int Main(string[] Args){
         try{
             WE.Start("WoowzCore");
+
+            WE.CreateMainWindow();
             
-            Window = new Window();
-            
-            WE.CreateCycle(TD => {}, TD => { if(Window.Alive){ Window.RenderMessage("HELP ME X2", ColorB.Gray); } });
+            WE.CreateCycle(TD => {}, TD => { if(WE.MainWindow.Alive){ WE.MainWindow.Render(); } });
             
         }catch(Exception e){
             Logger.Fatal("Произошла фатальная ошибка внутри WoowzCore!", e);
@@ -19,6 +18,4 @@ public static class Game{
 
         return 0;
     }
-    
-    public static Window Window;
 }
